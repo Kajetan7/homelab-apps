@@ -11,14 +11,7 @@ spec:
     chart: kube-prometheus-stack
     helm:
       releaseName: kube-prometheus-stack
-      values: |
-        crds:
-          enabled: false
-        grafana:
-          admin:
-            existingSecret: grafana-admin-secret
-            userKey: admin-user
-            passwordKey: admin-password
+      skipCrds: true
   destination:
     server: https://kubernetes.default.svc
     namespace: monitoring
