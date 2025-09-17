@@ -6,15 +6,18 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: 'https://github.com/Kajetan7/homelab-apps.git'
-    targetRevision: HEAD
-    path: infra/crds
+    repoURL: 'https://github.com/prometheus-community/helm-charts.git'
+    targetRevision: kube-prometheus-stack-58.0.0
+    path: charts/kube-prometheus-stack/crds/
     directory:
-      include: kube-prometheus-stack-crds.yaml
+      recurse: true
   destination:
     server: https://kubernetes.default.svc
     namespace: monitoring
   syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - Replace=true
     automated:
       prune: true
       selfHeal: true
